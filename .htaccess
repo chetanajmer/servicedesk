@@ -1,0 +1,12 @@
+# Hostinger: the subdomain's document root points at this folder,
+# so every request is handed to Laravel's public/ directory.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Never serve dotfiles (.env, .git, ...) even if the rewrite is disabled.
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>

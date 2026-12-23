@@ -1,0 +1,87 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../../app/Enums/*.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+@keyframes bell-ring {
+    0%, 100% { transform: rotate(0); }
+    10%, 30%, 50%, 70% { transform: rotate(14deg); }
+    20%, 40%, 60%, 80% { transform: rotate(-14deg); }
+    90% { transform: rotate(6deg); }
+}
+
+@keyframes toast-in {
+    from { opacity: 0; transform: translateX(24px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.bell-ring {
+    animation: bell-ring 1.2s ease-in-out 2;
+    transform-origin: 50% 10%;
+}
+
+.toast-in {
+    animation: toast-in 0.25s ease-out;
+}
+
+.toast-out {
+    opacity: 0;
+    transform: translateX(24px);
+    transition: opacity 0.25s, transform 0.25s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bell-ring, .toast-in { animation: none; }
+}
+
+@layer components {
+    .btn {
+        @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold shadow-sm transition focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+    }
+
+    .btn-primary {
+        @apply bg-indigo-600 text-white hover:bg-indigo-500 focus-visible:outline-indigo-600;
+    }
+
+    .btn-secondary {
+        @apply bg-white text-slate-700 ring-1 ring-inset ring-slate-300 hover:bg-slate-50;
+    }
+
+    .btn-success {
+        @apply bg-emerald-600 text-white hover:bg-emerald-500 focus-visible:outline-emerald-600;
+    }
+
+    .btn-danger {
+        @apply bg-red-600 text-white hover:bg-red-500 focus-visible:outline-red-600;
+    }
+
+    .form-input {
+        @apply block w-full rounded-lg border-0 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 placeholder:text-slate-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600;
+    }
+
+    .card {
+        @apply rounded-xl bg-white shadow-sm ring-1 ring-slate-900/5;
+    }
+
+    .card-header {
+        @apply flex items-center justify-between gap-4 border-b border-slate-100 px-5 py-4;
+    }
+
+    .card-title {
+        @apply text-sm font-semibold text-slate-900;
+    }
+
+    .table-th {
+        @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500;
+    }
+
+    .table-td {
+        @apply px-4 py-3 text-sm text-slate-600;
+    }
+}
