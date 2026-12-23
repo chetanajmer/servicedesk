@@ -10,3 +10,8 @@
 <FilesMatch "^\.">
     Require all denied
 </FilesMatch>
+
+# The account's main domain runs PHP 8.2 and subdomains inherit it; this app needs 8.3.
+<FilesMatch "\.php$">
+    SetHandler application/x-httpd-alt-php83
+</FilesMatch>

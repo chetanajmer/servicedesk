@@ -5,6 +5,11 @@ set -euo pipefail
 
 cd "$(dirname "$0")"
 
+# The account's default CLI is PHP 8.2; use the same 8.3 that .htaccess selects.
+if [ -x /opt/alt/php83/usr/bin/php ]; then
+    export PATH="/opt/alt/php83/usr/bin:$PATH"
+fi
+
 if [ ! -f .env ]; then
     echo "Missing .env - copy .env.production.example to .env and fill in the database details first." >&2
     exit 1
